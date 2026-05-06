@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Since We Met ❤️</title>
+
+<style>
+
+/* ===== الوضع العادي ===== */
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background: linear-gradient(135deg,#ffd6e7,#fff0f6);
+    color:#7a0033;
+    text-align:center;
+    overflow-x:hidden;
+    transition:1s;
+}
+
+/* ===== الوضع الاحتفالي الشهري ===== */
+body.anniversary-mode{
+    background: linear-gradient(135deg,#ff9fc4,#fff5fa);
+}
+
+/* ===== container ===== */
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:30px 20px;
+}
+
+/* ===== title ===== */
+h1{
+    font-size:clamp(30px,5vw,50px);
+    color:#d6336c;
+}
+
+/* ===== greeting ===== */
+#greeting{
+    font-size:22px;
+    margin-bottom:20px;
+}
+
+/* ===== رسالة الاحتفال ===== */
+.special-message{
+    display:none;
+    font-size:28px;
+    color:#ff1f75;
+    margin:20px 0;
+    animation:pulse 2s infinite;
+}
+
+.special-message.show{
+    display:block;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+    100%{transform:scale(1);}
+}
+
+/* ===== timer ===== */
+.timer{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+    margin:30px 0;
+}
+
+.box{
+    background:white;
+    border-radius:15px;
+    padding:15px;
+    min-width:100px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.number{
+    font-size:28px;
+    font-weight:bold;
+    color:#ff4d88;
+}
+
+.label{
+    font-size:14px;
+}
+
+/* ===== message ===== */
+.message{
+    font-size:20px;
+    line-height:1.8;
+    max-width:700px;
+    margin:auto;
+}
+
+/* ===== image ===== */
+img{
+    margin-top:25px;
+    width:clamp(200px,50vw,280px);
+    border-radius:20px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* ===== hearts ===== */
+.heart{
+    position:fixed;
+    bottom:0;
+    color:#ff4d88;
+    animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(0);
+        opacity:0;
+    }
+
+    30%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-100vh);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>❤️ Since We Met ❤️</h1>
+
+<p id="greeting"></p>
+
+<!-- تظهر فقط يوم 18 -->
+<div class="special-message" id="specialDay">
+    🎉 Happy Monthly Anniversary we made it for another month ❤️
+    
+</div>
+
+<div class="timer">
+
+    <div class="box">
+        <div class="number" id="months">0</div>
+        <div class="label">Months</div>
+    </div>
+
+    <div class="box">
+        <div class="number" id="days">0</div>
+        <div class="label">Days</div>
+    </div>
+
+    <div class="box">
+        <div class="number" id="hours">0</div>
+        <div class="label">Hours</div>
+    </div>
+
+    <div class="box">
+        <div class="number" id="minutes">0</div>
+        <div class="label">Minutes</div>
+    </div>
+
+    <div class="box">
+        <div class="number" id="seconds">0</div>
+        <div class="label">Seconds</div>
+    </div>
+
+</div>
+
+<p class="message">
+Some meetings are ordinary...  
+but some change everything.  
+
+Since the day we met,  
+every day has felt a little more special. 💖<br>
+hope we stay togather forever 💖
+</p>
+
+<!-- ضع الصورة هنا -->
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5F9iA9Y0dGQGEYMzF_FNSyI_gQVeoOZKM1A&s" alt="memory">
+
+</div>
+
+<!-- ضع الموسيقى هنا -->
+<audio autoplay loop>
+    <source src="Yiruma - River Flows in You.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* ===== تاريخ البداية ===== */
+const startDate = new Date("2026-04-18T08:00:00");
+
+/* ===== التحية حسب الوقت ===== */
+const hourNow = new Date().getHours();
+
+let greetingText = "";
+
+if(hourNow < 12){
+    greetingText = "☀️ Good Morning";
+}
+else if(hourNow < 18){
+    greetingText = "🌤️ Good Afternoon";
+}
+else{
+    greetingText = "🌙 Good Evening";
+}
+
+document.getElementById("greeting").innerHTML = greetingText;
+
+/* ===== العداد ===== */
+function updateTimer(){
+
+    const now = new Date();
+
+    const diff = now - startDate;
+
+    const totalSeconds = Math.floor(diff / 1000);
+
+    const months = Math.floor(totalSeconds / (30*24*60*60));
+
+    const days = Math.floor(totalSeconds / (24*60*60));
+
+    const hours = Math.floor((totalSeconds % (24*60*60)) / 3600);const minutes = Math.floor((totalSeconds % 3600) / 60);
+
+    const seconds = totalSeconds % 60;
+
+    document.getElementById("months").innerHTML = months;
+    document.getElementById("days").innerHTML = days;
+    document.getElementById("hours").innerHTML = hours;
+    document.getElementById("minutes").innerHTML = minutes;
+    document.getElementById("seconds").innerHTML = seconds;
+
+}
+
+setInterval(updateTimer,1000);
+
+updateTimer();
+
+/* ===== يوم 18 من كل شهر ===== */
+const today = new Date();
+
+if(today.getDate() === 18){
+
+    document.body.classList.add("anniversary-mode");
+
+    document.getElementById("specialDay").classList.add("show");
+
+}
+
+/* ===== القلوب ===== */
+function createHeart(){
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random()*100 + "vw";
+
+    heart.style.fontSize = (Math.random()*20 + 10) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>
